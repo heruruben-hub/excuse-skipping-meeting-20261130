@@ -28,6 +28,13 @@ def main() -> None:
     os.makedirs(os.path.dirname(out_path) or ".", exist_ok=True)
     with open(out_path, "w", encoding="utf-8") as f:
         f.write(LINE)
+    # Read the file back and confirm it holds exactly the validated line:
+    # a write that silently changed the text must fail loudly, not ship.
+    with open(out_path, "r", encoding="utf-8") as f:
+        written = f.read()
+    if written != LINE:
+        raise ValueError("entry.txt does not match the validated line")
+    _validate(written)
 
 
 if __name__ == "__main__":
